@@ -1,7 +1,10 @@
 #!/bin/bash
 
+set -xe
+
 PLATFORM=""
-if [[ $(arch) -ne "arm64" ]]; then
+if [[ "$(arch)" != "arm64" ]]; then
+  # requires 'apt install qemu-user-static'
   PLATFORM="--platform=aarch64"
 fi
 
