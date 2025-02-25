@@ -14,8 +14,10 @@ chmod -R 755 build/ndk32
 sudo cp -r build/vbcc  /opt/vbcc
 sudo cp -r build/ndk32 /opt/ndk32
 
-sudo chown -R $USER /opt/vbcc
-sudo chown -R $USER /opt/ndk32
+if ! [ -z ${USER+x} ]; then
+	sudo chown -R $USER /opt/vbcc
+	sudo chown -R $USER /opt/ndk32
+fi
 
 cd ~
 rm -rf /tmp/vbcc
