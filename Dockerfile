@@ -10,6 +10,6 @@ RUN apt install -y p7zip-full git python3-pip file wget sudo        && \
     apt remove -y p7zip-full git python3-pip file wget              && \
     apt autoremove -y
 
-ENV VBCC /opt/vbcc
-ENV PATH $PATH:$VBCC/bin
-ENV NDK32 /opt/ndk32
+ENV VBCC=/opt/vbcc
+ENV PATH=$PATH:$VBCC/bin
+ENV NDK32=/opt/ndk32
